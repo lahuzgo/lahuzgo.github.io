@@ -1,4 +1,4 @@
-import { SERVICE_NAMES, escapeHTML as e, pesos, deliveryFee, buildDeliveryPayload, portalError, validPin } from './customer-data.js?v=delivery-services-20261202';
+import { SERVICE_NAMES, escapeHTML as e, pesos, deliveryFee, buildDeliveryPayload, portalError, validPin } from './customer-data.js?v=delivery-only-20261202';
 import { modal, pinPicker, pinName, roadRoute } from './customer-map.js';
 
 export class BookingWizard {

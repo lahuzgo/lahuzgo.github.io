@@ -1,6 +1,6 @@
 import { normalizePhone } from './customer-auth.js';
 
-export const SERVICE_NAMES = { angkas: 'Pa-angkas', deliver: 'Padala', pabili: 'Pabili', support: 'Support' };
+export const SERVICE_NAMES = { angkas: 'Booking', deliver: 'Padala', pabili: 'Pabili', support: 'Support' };
 export const CONVERSATION_COLUMNS = 'id,customer_id,support_id,rider_id,status,service,created_at,request_outcome,delivery_fee_cents,delivery_fee_quoted_at,fee_accepted_at,picked_up_at,on_the_way_at,delivered_at,workflow_version,rider_name,rider_phone,last_message_preview,last_message_at,customer_unread_count,rider_assignment_status,rider_latitude,rider_longitude,rider_location_updated_at,cancellation_status,cancellation_reason,pickup_statuses,rider_last_read_at,delivery_proof_submitted_at,delivery_confirmation_due_at,delivery_review_status';
 export const ongoing = row => ['waiting', 'active'].includes(row.status) && row.request_outcome == null;
 export const accepted = row => Boolean(row.rider_id) && row.rider_assignment_status === 'accepted';
@@ -19,7 +19,7 @@ export function searchStage(createdAt, now = Date.now()) {
   return { title: 'Waiting for a rider', message: 'We’re looking for a rider for your request. We’ll update you when someone accepts.', canCancel: false };
 }
 export function bookingStatus(row, now = Date.now()) {
-  if (row.request_outcome === 'completed') return row.service === 'angkas' ? 'Trip completed' : 'Completed';
+  if (row.request_outcome === 'completed') return 'Completed';
   if (row.request_outcome === 'cancelled') return row.cancellation_reason === 'no_rider_accepted_within_2_hours' ? 'Closed — no rider found' : 'Cancelled';
   if (row.status === 'closed') return 'Conversation closed';
   if (row.service === 'support') return row.support_id ? 'Support joined' : 'Waiting for support';
@@ -27,7 +27,7 @@ export function bookingStatus(row, now = Date.now()) {
   if (row.delivery_review_status === 'pending_review') return 'Under review';
   if (row.delivery_proof_submitted_at) return 'Confirm your delivery';
   if (row.on_the_way_at) return row.service === 'angkas' ? 'On the way to your destination' : 'On the way to you';
-  if (row.picked_up_at) return row.service === 'angkas' ? 'Passenger on board' : row.service === 'pabili' ? 'Items purchased' : 'Items picked up';
+  if (row.picked_up_at) return row.service === 'angkas' ? 'Pickup complete' : row.service === 'pabili' ? 'Items purchased' : 'Items picked up';
   return row.service === 'angkas' ? 'Your rider is on the way to pickup' : 'Rider assigned';
 }
 export function deliveryFee(meters, stores, settings) {

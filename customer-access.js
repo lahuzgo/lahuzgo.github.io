@@ -116,7 +116,7 @@ async function applyState(state) {
     if (portal) portal.updateProfile(profile);
     else {
       setStage('account', { focus: false });
-      const { CustomerPortal } = await import('./customer-portal.js?v=delivery-services-20261202');
+      const { CustomerPortal } = await import('./customer-portal.js?v=delivery-only-20261202');
       portal = new CustomerPortal({ root: $('customer-portal'), client, profile, onSignOut: async () => {
         await access.signOut(); setStage('login'); emptyError(); history.replaceState(null, '', 'login.html');
       } });
