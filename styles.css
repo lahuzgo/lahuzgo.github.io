@@ -86,7 +86,7 @@ a,button,summary{outline-offset:5px}:focus-visible{outline:3px solid #4d8aff}
 .hero-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.18em;font-weight:700;color:#8791a4}
 .hero-enter{animation:hero-in .85s var(--ease) both}.hero-copy>:nth-child(2){animation-delay:.09s}.hero-copy>:nth-child(3){animation-delay:.17s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.29s}.hero-copy>:nth-child(6){animation-delay:.34s}.hero-art.hero-enter{animation-delay:.15s;animation-duration:1.1s}
 .ticker{background:var(--blue);color:#fff;padding:19px 0}
-.ticker-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:24px}
+.ticker-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px}
 .ticker-track>span{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,46px);font-size:13px;font-weight:700;letter-spacing:.13em;white-space:nowrap}
 .ticker-track>span>i{font-size:28px;line-height:1;font-weight:300;font-style:normal;color:#adcbff}
 

@@ -61,7 +61,7 @@ export function buildDeliveryPayload(draft, cents) {
   return payload;
 }
 export function portalError(error) {
-  const codes = { SG002: 'You already have 2 ongoing requests. Finish or cancel one before booking.', SG003: 'The fare changed or expired. Refresh it and review the new amount.', SG004: 'Pa-angkas fares are not available yet. Please try again later.', SG005: 'Please wait a little before requesting another fare.', '42501': 'This action is unavailable. Refresh your account and try again.' };
+  const codes = { SG002: 'You already have 2 ongoing requests. Finish or cancel one before booking.', SG003: 'The fare changed or expired. Refresh it and review the new amount.', SG004: 'Booking is unavailable. Please try again later.', SG005: 'Please wait a little before requesting another fare.', '42501': 'This action is unavailable. Refresh your account and try again.' };
   if (codes[error?.code]) return codes[error.code];
   if (error?.name === 'AbortError' || error instanceof TypeError || Number(error?.status) >= 500) return 'Connection interrupted. Your details are kept. Please try again.';
   return error instanceof Error && !error.code && error.name !== 'FunctionsHttpError' ? error.message : 'Could not complete that request. Refresh and try again.';
@@ -86,8 +86,10 @@ export class CustomerPortalData {
   async fees() { return unwrap(await this.client.from('delivery_fee_settings').select('base_fee_cents,base_distance_meters,succeeding_km_fee_cents,succeeding_distance_meters,additional_store_fee_cents').eq('id', true).single()); }
   async mapControls() { return unwrap(await this.client.from('app_map_controls').select('place_search_enabled,address_lookup_enabled,route_preview_enabled').eq('target_app', 'customer').maybeSingle()); }
   async notice() { return unwrap(await this.client.from('app_service_notice').select('customer_notice').eq('singleton', true).maybeSingle())?.customer_notice; }
-  async quote(pickup, destination, mapboxToken) { return unwrap(await this.client.functions.invoke('angkas-quote', { body: { pickup: { latitude: pickup.latitude, longitude: pickup.longitude }, destination: { latitude: destination.latitude, longitude: destination.longitude }, mapboxToken } })); }
-  async submit(id, payload) { return unwrap(await this.client.rpc(payload.service === 'angkas' ? 'submit_angkas_request' : 'submit_delivery_request', { p_request_id: id, p_payload: payload })); }
+  async submit(id, payload) {
+    if (!['deliver', 'pabili'].includes(payload.service)) throw new Error('Choose Padala or Pabili.');
+    return unwrap(await this.client.rpc('submit_delivery_request', { p_request_id: id, p_payload: payload }));
+  }
   async send(id, conversationId, body) {
     if (!body.trim() || body.trim().length > 5000) throw new Error('Write a message with up to 5,000 characters.');
     unwrap(await this.client.rpc('send_chat_message', { p_id: id, p_conversation_id: conversationId, p_body: body.trim() }));

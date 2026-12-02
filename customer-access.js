@@ -1,6 +1,6 @@
 import { CustomerAccess, CustomerAccessError, BACKEND_URL, PUBLISHABLE_KEY, AUTH_STORAGE_KEY,
   accessMessage, isConnectionError, normalizePhone, validGmail, passwordRequirements, customerApiFetch,
-  pendingGoogleSignIn, rememberBrowserSession, SESSION_PREFERENCE_KEY, DEVICE_STORAGE_KEY } from './customer-auth.js?v=staged-signup-20261125b';
+  pendingGoogleSignIn, rememberBrowserSession, SESSION_PREFERENCE_KEY, DEVICE_STORAGE_KEY } from './customer-auth.js?v=delivery-services-20261202';
 import { CustomerRecovery } from './customer-recovery.js?v=sms-login-20261118';
 
 const $ = id => document.getElementById(id);
@@ -116,7 +116,7 @@ async function applyState(state) {
     if (portal) portal.updateProfile(profile);
     else {
       setStage('account', { focus: false });
-      const { CustomerPortal } = await import('./customer-portal.js?v=preview-20261117');
+      const { CustomerPortal } = await import('./customer-portal.js?v=delivery-services-20261202');
       portal = new CustomerPortal({ root: $('customer-portal'), client, profile, onSignOut: async () => {
         await access.signOut(); setStage('login'); emptyError(); history.replaceState(null, '', 'login.html');
       } });
