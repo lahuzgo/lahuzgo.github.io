@@ -130,10 +130,6 @@
     window.clearTimeout(toastTimer);
     toast.hidden = true;
   });
-  document.querySelectorAll('[data-ios-coming]').forEach(button => {
-    button.addEventListener('click', () => showToast('A little more time for iOS.',
-      'The iPhone app is coming soon. LahuzGo is currently available on Android.'));
-  });
   document.querySelectorAll('a[download]').forEach(link => {
     link.addEventListener('click', () => showToast('Opening your Android download.',
       (link.dataset.downloadLabel || 'LahuzGo') + ' is served by this website. Follow your browser’s download prompt.'));
